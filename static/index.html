@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MetricFlow | Analytics workspace</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <main id="login" class="login-screen" hidden>
+    <section class="login-brand"><div class="brand"><span class="mark">▥</span> MetricFlow</div><div><p class="eyebrow">BUSINESS INTELLIGENCE / 01</p><h1>Make the numbers<br>make sense.</h1><p>One workspace for business analytics, data preparation and forecasting.</p></div><small>Local demonstration · Synthetic business data</small></section>
+    <section class="login-form"><form id="login-form"><p class="eyebrow">SECURE WORKSPACE</p><h2>Sign in</h2><p class="muted">Use the credentials generated during local setup.</p><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Sign in <span>→</span></button><p id="login-error" role="alert"></p></form></section>
+  </main>
+  <div id="shell" hidden>
+    <aside id="sidebar"><div class="brand"><span class="mark">▥</span> MetricFlow</div><div class="workspace"><small>WORKSPACE</small><strong id="org"></strong><span id="role"></span></div><nav id="nav" aria-label="Workspace navigation"></nav><div class="sidebar-footer"><span class="dot"></span> Synthetic data workspace<br><small>Local edition / v1.0</small></div></aside>
+    <div class="main-area"><header><div class="breadcrumbs"><button id="menu" class="icon-btn" aria-label="Toggle navigation">☰</button><span>Workspace</span><span>/</span><strong id="crumb">Overview</strong></div><div class="header-actions"><span class="live" id="live-state">Connecting</span><button id="theme" class="icon-btn" aria-label="Toggle theme">◐</button><span id="avatar" class="avatar">MF</span><button id="logout" class="secondary">Sign out</button></div></header>
+    <main id="content" tabindex="-1"><div id="status" role="status"></div><div id="view"></div></main></div>
+  </div>
+</body>
+</html>

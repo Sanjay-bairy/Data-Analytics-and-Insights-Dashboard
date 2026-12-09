@@ -1,0 +1,21 @@
+-- Each query runs separately in the isolated SQL workspace.
+SELECT * FROM sales LIMIT 20;
+SELECT COUNT(*) AS order_attempts FROM sales;
+SELECT COUNT(*) AS paid_orders FROM sales WHERE status='paid';
+SELECT region, COUNT(*) AS orders FROM sales GROUP BY region ORDER BY orders DESC;
+SELECT category, SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY category ORDER BY revenue DESC;
+SELECT substr(day,1,7) AS month, SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY month ORDER BY month;
+SELECT status, COUNT(*) AS orders FROM sales GROUP BY status;
+SELECT AVG(amount) AS average_order_value FROM sales WHERE status='paid';
+SELECT region, ROUND(100.0*SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END)/NULLIF(COUNT(*),0),2) AS failure_pct FROM sales GROUP BY region;
+SELECT category, SUM(quantity) AS units FROM sales WHERE status='paid' GROUP BY category HAVING SUM(quantity)>100;
+SELECT day, SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY day ORDER BY revenue DESC LIMIT 10;
+WITH monthly AS (SELECT substr(day,1,7) AS month,SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY month) SELECT month,revenue,SUM(revenue) OVER(ORDER BY month) AS cumulative_revenue FROM monthly;
+WITH monthly AS (SELECT substr(day,1,7) AS month,SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY month) SELECT month,revenue,LAG(revenue) OVER(ORDER BY month) AS previous_month FROM monthly;
+WITH regional AS (SELECT region,SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY region) SELECT region,revenue,RANK() OVER(ORDER BY revenue DESC) AS regional_rank FROM regional;
+SELECT order_id,region,amount FROM sales WHERE status='paid' AND amount>(SELECT AVG(amount) FROM sales WHERE status='paid') ORDER BY amount DESC LIMIT 100;
+WITH daily AS (SELECT day,SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY day) SELECT day,revenue,AVG(revenue) OVER(ORDER BY day ROWS BETWEEN 6 PRECEDING AND CURRENT ROW) AS observed_day_rolling_average FROM daily;
+SELECT region,category,SUM(amount) AS revenue FROM sales WHERE status='paid' GROUP BY region,category ORDER BY region,revenue DESC;
+SELECT strftime('%w',day) AS weekday,COUNT(*) AS orders FROM sales GROUP BY weekday ORDER BY weekday;
+SELECT category,MIN(amount) AS smallest_order,MAX(amount) AS largest_order FROM sales WHERE status='paid' GROUP BY category;
+SELECT region,SUM(CASE WHEN status='refunded' THEN amount ELSE 0 END) AS refunded_value FROM sales GROUP BY region;

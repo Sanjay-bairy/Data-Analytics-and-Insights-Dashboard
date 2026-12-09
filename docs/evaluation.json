@@ -1,0 +1,94 @@
+{
+  "source": "Actual integration-test run on synthetic organization 1 data",
+  "models": {
+    "Revenue forecasting": {
+      "algorithm": "Random Forest / seasonal naive baseline",
+      "metrics": {
+        "MAE": 14364.97,
+        "RMSE": 18313.77
+      },
+      "baseline": {
+        "MAE": 20069.63,
+        "RMSE": 25675.74
+      },
+      "test_rows": 217,
+      "evaluation": "Chronological one-step predictions with observed prior days"
+    },
+    "Customer churn": {
+      "algorithm": "Logistic Regression",
+      "metrics": {
+        "accuracy": 0.715,
+        "F1": 0.0,
+        "ROC AUC": 0.6787
+      },
+      "test_rows": 200,
+      "evaluation": "90-day inactivity label; earlier features; held-out customers"
+    },
+    "Customer segmentation": {
+      "algorithm": "K-Means / RFM",
+      "metrics": {
+        "silhouette": 0.3859
+      },
+      "segments": [
+        {
+          "cluster": 0,
+          "customers": 216,
+          "mean_recency": 54.9
+        },
+        {
+          "cluster": 1,
+          "customers": 364,
+          "mean_recency": 76.6
+        },
+        {
+          "cluster": 2,
+          "customers": 118,
+          "mean_recency": 311.2
+        },
+        {
+          "cluster": 3,
+          "customers": 101,
+          "mean_recency": 39.4
+        }
+      ],
+      "evaluation": "In-sample cluster separation"
+    },
+    "Anomaly detection": {
+      "algorithm": "Isolation Forest",
+      "metrics": {
+        "flagged days": 17,
+        "evaluated days": 220
+      },
+      "evaluation": "Unlabelled historical flags, not accuracy"
+    },
+    "Product demand": {
+      "algorithm": "Random Forest",
+      "metrics": {
+        "MAE": 1.18,
+        "RMSE": 1.56
+      },
+      "baseline": {
+        "MAE": 1.56,
+        "RMSE": 2.15
+      },
+      "evaluation": "Next observed selling week, not latent demand or stockout-adjusted demand"
+    },
+    "Payment failure": {
+      "algorithm": "Logistic Regression",
+      "metrics": {
+        "accuracy": 0.9453,
+        "F1": 0.0,
+        "ROC AUC": 0.5331
+      },
+      "evaluation": "Chronological holdout; no outcome features; synthetic failures are mostly random"
+    },
+    "Product recommendations": {
+      "algorithm": "Popularity baseline",
+      "metrics": {
+        "precision@5": 0.0214,
+        "recall@5": 0.0499
+      },
+      "evaluation": "Future purchased products; non-personalized baseline"
+    }
+  }
+}
